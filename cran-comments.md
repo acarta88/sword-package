@@ -29,8 +29,8 @@ This is an update of SWORD 0.1.0 (on CRAN since 2026-10-29).
 | Platform | R version | Result |
 |---|---|---|
 | Windows 11 (local, `--as-cran`) | R 4.5.3 ucrt | 0 errors, 0 warnings, 0 notes |
-| Windows (win-builder) | R-release | to be completed |
-| Windows (win-builder) | R-devel | to be completed |
+| Windows (win-builder) | R-release (4.6.2 ucrt) | Status: OK |
+| Windows (win-builder) | R-devel (2026-12-18 r91115 ucrt) | Status: OK |
 
 ## Reverse dependencies
 
