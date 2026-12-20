@@ -63,6 +63,8 @@
 * The SWORD paper is now published: Carta and Frigau (2026), Advances in
   Data Analysis and Classification, doi:10.1007/s11634-026-00719-z. The DOI
   is given in DESCRIPTION, CITATION, README, the vignette and `?SWORD`.
+  `citation("SWORD")` now also lists the TORS paper (Carta and Frigau 2025,
+  Computational Statistics, doi:10.1007/s00180-025-01647-w).
 * `timeout_tree` now defaults to `NULL` (no time limit), so that results do
   not depend on the speed of the machine.
 * The split coefficients (`coeffs`, `scaled_coeffs`) are stored as sparse
