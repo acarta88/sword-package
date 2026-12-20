@@ -17,3 +17,6 @@ bench/
 
 # R check
 *.Rcheck/
+
+# Vignette HTML built by hand (the package builds its own)
+vignettes/*.html
