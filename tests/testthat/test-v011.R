@@ -101,9 +101,18 @@ test_that("a tree error does not cancel the user's time limit", {
   on.exit(setTimeLimit(elapsed = Inf, transient = FALSE), add = TRUE)
   setTimeLimit(elapsed = 2, transient = TRUE)
   expect_error(suppressMessages(SWORD(X, y, m = 1)), "could be grown")
-  # the user's limit of 2 seconds must still be active
-  expect_error(Sys.sleep(4), "time limit|limite")
+  # the user's limit of 2 seconds must still be active.  The limit is
+  # removed as the very first step of the handler: otherwise, on Linux and
+  # macOS, it fires again inside testthat's own code and the test fails.
+  msg <- tryCatch({
+    Sys.sleep(4)
+    "no time limit"
+  }, error = function(e) {
+    setTimeLimit(elapsed = Inf, transient = FALSE)
+    conditionMessage(e)
+  })
   setTimeLimit(elapsed = Inf, transient = FALSE)
+  expect_match(msg, "time limit|limite")
   expect_false(SWORD:::.sword_is_timeout(NULL, proc.time()))
 })
 
